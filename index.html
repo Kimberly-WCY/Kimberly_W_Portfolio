@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kimberly Wong Cho-Yee | Regional Product Marketing Manager</title>
+<meta name="description" content="Quadrilingual Regional Product Marketing Manager specialising in GTM strategy, product launches and growth across Southeast Asia.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & BASE ─────────────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Outfit',sans-serif;
+  background:#050a14;
+  color:#e2e8f0;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+
+/* ── DESIGN TOKENS ────────────────────────────────────────── */
+:root{
+  --bg-deep:    #050a14;
+  --bg-card:    #0d1526;
+  --bg-glass:   rgba(13,21,38,0.7);
+  --bg-surface: #111e35;
+  --cyan:       #00e5ff;
+  --cyan-dim:   rgba(0,229,255,0.12);
+  --cyan-glow:  rgba(0,229,255,0.35);
+  --magenta:    #ff2d87;
+  --mag-dim:    rgba(255,45,135,0.12);
+  --gold:       #ffd166;
+  --gold-dim:   rgba(255,209,102,0.12);
+  --teal:       #00b4d8;
+  --green:      #00f5a0;
+  --text-hi:    #ffffff;
+  --text-mid:   #b8c9e0;
+  --text-lo:    #5a7a9e;
+  --border:     rgba(0,229,255,0.15);
+  --border-hi:  rgba(0,229,255,0.4);
+  --font-display:'Syne',sans-serif;
+  --font-body:   'Outfit',sans-serif;
+  --radius:12px;
+  --radius-lg:20px;
+  --glow-cyan:  0 0 40px rgba(0,229,255,0.18);
+  --glow-mag:   0 0 40px rgba(255,45,135,0.18);
+}
+
+/* ── SCROLLBAR ────────────────────────────────────────────── */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#050a14}
+::-webkit-scrollbar-thumb{background:var(--cyan);border-radius:2px}
+
+/* ── GRID BG ──────────────────────────────────────────────── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(0,229,255,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,229,255,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;z-index:0;
+}
+
+/* ── GLOW ORBS ────────────────────────────────────────────── */
+.orb{
+  position:fixed;border-radius:50%;filter:blur(120px);
+  pointer-events:none;z-index:0;
+}
+.orb-1{width:500px;height:500px;background:rgba(0,229,255,0.07);top:-100px;right:-100px}
+.orb-2{width:400px;height:400px;background:rgba(255,45,135,0.06);bottom:20%;left:-100px}
+
+/* ── NAV ──────────────────────────────────────────────────── */
+#navbar{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 2rem;height:70px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(5,10,20,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  transition:all .3s;
+}
+#navbar.scrolled{background:rgba(5,10,20,0.97);box-shadow:0 4px 30px rgba(0,229,255,0.08)}
+.nav-brand{display:flex;flex-direction:column;gap:1px;text-decoration:none}
+.nav-brand-name{
+  font-family:var(--font-display);font-size:1rem;
+  font-weight:700;color:var(--text-hi);letter-spacing:0.02em;
+}
+.nav-brand-sub{
+  font-size:0.6rem;letter-spacing:0.25em;
+  text-transform:uppercase;color:var(--cyan);
+}
+.nav-links{display:flex;align-items:center;gap:0.5rem;list-style:none}
+.nav-links a{
+  font-size:0.85rem;font-weight:500;color:var(--text-mid);
+  text-decoration:none;padding:0.45rem 1rem;border-radius:99px;
+  transition:all .2s;letter-spacing:0.02em;
+}
+.nav-links a:hover,.nav-links a.active{
+  color:var(--cyan);background:var(--cyan-dim);
+}
+.nav-cta{
+  background:transparent;border:1px solid var(--cyan);
+  color:var(--cyan);padding:0.45rem 1.2rem;border-radius:99px;
+  font-size:0.8rem;font-weight:600;cursor:pointer;
+  transition:all .2s;text-decoration:none;
+}
+.nav-cta:hover{background:var(--cyan);color:#050a14}
+
+/* Mobile burger */
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.burger span{display:block;width:22px;height:2px;background:var(--text-mid);border-radius:2px;transition:all .3s}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger.open span:nth-child(2){opacity:0}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* Mobile menu */
+.mobile-menu{
+  display:none;position:fixed;top:70px;left:0;right:0;
+  background:rgba(5,10,20,0.98);border-bottom:1px solid var(--border);
+  padding:1.5rem 2rem;z-index:99;
+  flex-direction:column;gap:0.5rem;
+}
+.mobile-menu.open{display:flex}
+.mobile-menu a{
+  color:var(--text-mid);text-decoration:none;font-size:1rem;
+  padding:0.75rem 0;border-bottom:1px solid var(--border);
+  transition:color .2s;
+}
+.mobile-menu a:hover{color:var(--cyan)}
+
+/* ── PAGES ────────────────────────────────────────────────── */
+.page{display:none;min-height:100vh;padding-top:70px}
+.page.active{display:block}
+
+/* ── SECTION WRAPPER ──────────────────────────────────────── */
+.wrap{max-width:1100px;margin:0 auto;padding:0 2rem}
+.section{padding:5rem 0}
+.section-label{
+  font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--cyan);font-weight:600;margin-bottom:0.75rem;
+  display:flex;align-items:center;gap:0.5rem;
+}
+.section-label::before{content:'';width:24px;height:1px;background:var(--cyan)}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;color:var(--text-hi);line-height:1.15;margin-bottom:1.25rem;
+}
+
+/* ── CARDS ────────────────────────────────────────────────── */
+.card{
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:1.75rem;
+  transition:border-color .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(0,229,255,0.03),transparent);
+  pointer-events:none;
+}
+.card:hover{border-color:var(--border-hi);box-shadow:var(--glow-cyan)}
+
+/* ── TAG / PILL ───────────────────────────────────────────── */
+.tag{
+  display:inline-block;font-size:0.7rem;font-weight:600;
+  padding:0.3rem 0.75rem;border-radius:99px;
+  letter-spacing:0.05em;text-transform:uppercase;
+}
+.tag-cyan{background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,229,255,0.25)}
+.tag-mag{background:var(--mag-dim);color:var(--magenta);border:1px solid rgba(255,45,135,0.25)}
+.tag-gold{background:var(--gold-dim);color:var(--gold);border:1px solid rgba(255,209,102,0.25)}
+.tag-green{background:rgba(0,245,160,0.1);color:var(--green);border:1px solid rgba(0,245,160,0.25)}
+
+/* ── BUTTONS ──────────────────────────────────────────────── */
+.btn{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  font-family:var(--font-body);font-weight:600;font-size:0.9rem;
+  padding:0.75rem 1.75rem;border-radius:99px;
+  border:none;cursor:pointer;text-decoration:none;
+  transition:all .25s;letter-spacing:0.02em;
+}
+.btn-primary{background:var(--cyan);color:#050a14}
+.btn-primary:hover{box-shadow:0 0 30px var(--cyan-glow);transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1px solid var(--border-hi);color:var(--cyan)}
+.btn-outline:hover{background:var(--cyan-dim);transform:translateY(-2px)}
+.btn-mag{background:var(--magenta);color:#fff}
+.btn-mag:hover{box-shadow:var(--glow-mag);transform:translateY(-2px)}
+
+/* ── STAT NUMBERS ─────────────────────────────────────────── */
+.stat-num{
+  font-family:var(--font-display);font-size:2.5rem;font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;line-height:1;
+}
+
+/* ── DIVIDER ──────────────────────────────────────────────── */
+.divider{
+  border:none;height:1px;
+  background:linear-gradient(90deg,transparent,var(--border),transparent);
+  margin:4rem 0;
+}
+
+/* ── TIMELINE ─────────────────────────────────────────────── */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;
+  width:1px;background:linear-gradient(180deg,var(--cyan),var(--magenta),transparent);
+}
+.timeline-item{position:relative;margin-bottom:2.5rem}
+.timeline-dot{
+  position:absolute;left:-2.4rem;top:0.3rem;
+  width:12px;height:12px;border-radius:50%;
+  border:2px solid var(--cyan);background:var(--bg-deep);
+  transition:all .3s;
+}
+.timeline-item:hover .timeline-dot{background:var(--cyan);box-shadow:0 0 12px var(--cyan)}
+
+/* ── SKILL BARS ───────────────────────────────────────────── */
+.skill-bar-wrap{margin-bottom:1rem}
+.skill-bar-label{
+  display:flex;justify-content:space-between;
+  font-size:0.85rem;color:var(--text-mid);margin-bottom:0.4rem;
+}
+.skill-bar-track{
+  height:4px;background:rgba(255,255,255,0.06);
+  border-radius:2px;overflow:hidden;
+}
+.skill-bar-fill{
+  height:100%;border-radius:2px;
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  transition:width 1s ease;
+}
+
+/* ── LANG DOTS ────────────────────────────────────────────── */
+.lang-dots{display:flex;gap:5px;margin:0.4rem 0 0.5rem}
+.lang-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:rgba(255,255,255,0.1);border:1px solid var(--border);
+  transition:all .3s;
+}
+.lang-dot.filled{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 8px rgba(0,229,255,0.6)}
+
+/* ── FADE IN ANIMATION ────────────────────────────────────── */
+.fade-up{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── PAGE: HOME ───────────────────────────────────────────── */
+#page-home .hero{
+  min-height:calc(100vh - 70px);
+  display:flex;align-items:center;
+  padding:4rem 2rem;position:relative;
+}
+.hero-inner{
+  max-width:1100px;margin:0 auto;width:100%;
+  display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;
+}
+.hero-eyebrow{
+  font-size:0.7rem;letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--cyan);margin-bottom:1.25rem;display:flex;align-items:center;gap:0.5rem;
+}
+.hero-eyebrow::before{
+  content:'';display:inline-block;width:30px;height:1px;background:var(--cyan);
+}
+.hero-h1{
+  font-family:var(--font-display);
+  font-size:clamp(2.8rem,5.5vw,4.5rem);font-weight:800;
+  color:var(--text-hi);line-height:1.05;margin-bottom:1.25rem;
+}
+.hero-h1 .accent{
+  background:linear-gradient(90deg,var(--cyan),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.hero-sub{
+  font-size:1.05rem;color:var(--text-mid);line-height:1.75;margin-bottom:2rem;max-width:480px;
+}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;margin-bottom:3rem}
+.hero-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1rem;border-top:1px solid var(--border);padding-top:2rem;
+}
+.hero-stat-val{
+  font-family:var(--font-display);font-size:1.6rem;font-weight:800;
+  color:var(--cyan);
+}
+.hero-stat-label{font-size:0.75rem;color:var(--text-lo);margin-top:2px}
+
+/* Hero photo area */
+.hero-photo-wrap{display:flex;justify-content:center;align-items:center;position:relative}
+.hero-photo-ring{
+  width:340px;height:340px;border-radius:50%;
+  background:linear-gradient(135deg,var(--cyan),var(--magenta),var(--teal));
+  padding:3px;
+  animation:spin-ring 8s linear infinite;
+}
+@keyframes spin-ring{to{transform:rotate(360deg)}}
+.hero-photo-inner{
+  width:100%;height:100%;border-radius:50%;overflow:hidden;
+  background:var(--bg-card);
+}
+.hero-photo-inner img{width:100%;height:100%;object-fit:cover}
+.hero-badge{
+  position:absolute;bottom:10px;right:30px;
+  background:var(--bg-card);border:1px solid var(--border);
+  border-radius:var(--radius);padding:0.75rem 1rem;
+  backdrop-filter:blur(12px);
+}
+.hero-badge-val{font-family:var(--font-display);font-size:1.4rem;font-weight:800;color:var(--text-hi)}
+.hero-badge-txt{font-size:0.7rem;color:var(--text-lo)}
+
+/* CTA tiles */
+.cta-tiles{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  max-width:1100px;margin:0 auto;padding:0 2rem 5rem;
+}
+.cta-tile{
+  border-radius:var(--radius-lg);padding:2rem 1.5rem;
+  text-decoration:none;display:block;cursor:pointer;
+  transition:transform .25s,box-shadow .25s;
+  border:1px solid transparent;
+  position:relative;overflow:hidden;
+}
+.cta-tile::after{
+  content:'→';position:absolute;bottom:1.5rem;right:1.5rem;
+  font-size:1.2rem;opacity:0;transform:translateX(-8px);
+  transition:all .25s;
+}
+.cta-tile:hover{transform:translateY(-5px)}
+.cta-tile:hover::after{opacity:1;transform:translateX(0)}
+.cta-tile-icon{font-size:2rem;margin-bottom:1rem}
+.cta-tile-label{
+  font-family:var(--font-display);font-size:1.3rem;
+  font-weight:700;margin-bottom:0.4rem;
+}
+.cta-tile-desc{font-size:0.85rem;opacity:0.8}
+.tile-a{background:linear-gradient(135deg,#0d2640,#0d3a5c);border-color:rgba(0,229,255,0.3);color:var(--cyan)}
+.tile-a:hover{box-shadow:var(--glow-cyan)}
+.tile-b{background:linear-gradient(135deg,#2d1a0a,#3d2510);border-color:rgba(255,209,102,0.3);color:var(--gold)}
+.tile-b:hover{box-shadow:0 0 40px rgba(255,209,102,0.2)}
+.tile-c{background:linear-gradient(135deg,#0d1e2d,#0a2d2d);border-color:rgba(0,245,160,0.3);color:var(--green)}
+.tile-c:hover{box-shadow:0 0 40px rgba(0,245,160,0.2)}
+
+/* ── PAGE: ABOUT ──────────────────────────────────────────── */
+/* Video embed */
+.video-wrap{
+  position:relative;border-radius:var(--radius-lg);overflow:hidden;
+  border:1px solid var(--border);margin-bottom:1rem;
+  background:#000;aspect-ratio:16/9;
+}
+.video-wrap iframe{width:100%;height:100%;border:none}
+.video-disclaimer{
+  font-size:0.8rem;color:var(--text-lo);
+  border-left:2px solid var(--border);padding-left:1rem;
+  line-height:1.6;margin-bottom:3rem;
+}
+
+/* Who am I */
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.who-body p{color:var(--text-mid);line-height:1.8;margin-bottom:1.25rem;font-size:0.97rem}
+.who-body strong{color:var(--text-hi)}
+.who-body a{color:var(--cyan);text-decoration:none}
+.who-body a:hover{text-decoration:underline}
+.who-photo{border-radius:var(--radius-lg);overflow:hidden;border:1px solid var(--border)}
+.who-photo img{width:100%;display:block}
+.open-to{
+  background:linear-gradient(135deg,rgba(0,229,255,0.07),rgba(0,245,160,0.05));
+  border:1px solid rgba(0,229,255,0.2);border-radius:var(--radius);
+  padding:1.25rem 1.5rem;margin:1.5rem 0;
+}
+.open-to p{margin:0;font-size:0.93rem;color:var(--text-mid)}
+.open-to strong{color:var(--cyan)}
+
+/* Testimonial */
+.testimonial{
+  background:var(--bg-surface);border-radius:var(--radius-lg);
+  border:1px solid var(--border);padding:2.5rem 3rem;
+  position:relative;margin:4rem 0;
+}
+.testimonial::before{
+  content:'"';position:absolute;top:-1.5rem;left:2rem;
+  font-size:8rem;line-height:1;color:var(--cyan);opacity:0.15;
+  font-family:var(--font-display);font-weight:800;
+}
+.testimonial blockquote{
+  font-size:1.05rem;color:var(--text-mid);
+  line-height:1.8;font-style:italic;margin-bottom:1.5rem;
+}
+.testimonial cite{
+  display:flex;flex-direction:column;gap:2px;font-style:normal;
+}
+.testimonial cite strong{color:var(--text-hi);font-size:0.95rem}
+.testimonial cite span{color:var(--text-lo);font-size:0.8rem}
+
+/* Experience */
+.exp-item{margin-bottom:2rem}
+.exp-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  gap:1rem;margin-bottom:0.75rem;flex-wrap:wrap;
+}
+.exp-company{font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--text-hi)}
+.exp-period{font-size:0.8rem;color:var(--text-lo);white-space:nowrap}
+.exp-role{font-size:0.9rem;color:var(--cyan);font-weight:500;margin-bottom:0.75rem}
+.exp-bullets{list-style:none;padding:0}
+.exp-bullets li{
+  display:flex;gap:0.75rem;font-size:0.875rem;
+  color:var(--text-mid);margin-bottom:0.5rem;line-height:1.6;
+}
+.exp-bullets li::before{
+  content:'▸';color:var(--cyan);font-size:0.7rem;
+  flex-shrink:0;margin-top:0.35rem;
+}
+.exp-toggle{
+  background:none;border:1px solid var(--border);
+  color:var(--text-lo);font-size:0.75rem;padding:0.3rem 0.75rem;
+  border-radius:99px;cursor:pointer;margin-top:0.75rem;
+  transition:all .2s;font-family:var(--font-body);
+}
+.exp-toggle:hover{border-color:var(--cyan);color:var(--cyan)}
+.exp-extra{overflow:hidden;transition:max-height .4s ease;max-height:0}
+.exp-extra.open{max-height:600px}
+
+/* Education */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.edu-card-year{font-size:0.75rem;color:var(--text-lo);margin-bottom:0.5rem}
+.edu-card-degree{font-size:1rem;font-weight:600;color:var(--text-hi);margin-bottom:0.25rem;line-height:1.3}
+.edu-card-inst{font-size:0.85rem;color:var(--cyan);margin-bottom:0.5rem}
+.edu-card-note{font-size:0.8rem;color:var(--text-lo)}
+
+/* Skills */
+.skills-cloud{display:flex;flex-wrap:wrap;gap:0.75rem}
+.skill-pill{
+  font-size:0.82rem;font-weight:500;
+  padding:0.5rem 1.1rem;border-radius:99px;
+  border:1px solid var(--border);color:var(--text-mid);
+  transition:all .25s;cursor:default;
+}
+.skill-pill:hover{border-color:var(--cyan);color:var(--cyan);background:var(--cyan-dim)}
+
+/* Languages */
+.lang-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.lang-card{text-align:center;padding:1.5rem 1rem}
+.lang-name{font-family:var(--font-display);font-size:1rem;font-weight:700;color:var(--text-hi);margin-bottom:0.5rem}
+.lang-level-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin-top:0.5rem}
+.lang-chip{font-size:0.65rem;padding:0.2rem 0.5rem;border-radius:99px;background:var(--cyan-dim);color:var(--cyan);border:1px solid rgba(0,229,255,0.2)}
+
+/* ── PAGE: AWARDS ─────────────────────────────────────────── */
+.awards-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.award-card-icon{font-size:2.5rem;margin-bottom:1rem}
+.award-card-year{font-size:0.75rem;color:var(--text-lo);margin-bottom:0.5rem}
+.award-card-title{
+  font-family:var(--font-display);font-size:1.1rem;font-weight:700;
+  color:var(--text-hi);margin-bottom:0.4rem;line-height:1.3;
+}
+.award-card-org{font-size:0.85rem;color:var(--text-lo);margin-bottom:0.75rem}
+.award-card-desc{font-size:0.85rem;color:var(--text-mid);line-height:1.65}
+
+/* ── PAGE: PORTFOLIO ──────────────────────────────────────── */
+.portfolio-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.project-card{cursor:pointer}
+.project-tag-row{display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.project-title{font-family:var(--font-display);font-size:1.2rem;font-weight:700;color:var(--text-hi);margin-bottom:0.5rem}
+.project-desc{font-size:0.875rem;color:var(--text-mid);line-height:1.7;margin-bottom:1rem}
+.project-metrics{
+  display:flex;gap:1.5rem;flex-wrap:wrap;
+  border-top:1px solid var(--border);padding-top:1rem;margin-top:1rem;
+}
+.project-metric-val{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--cyan)}
+.project-metric-label{font-size:0.7rem;color:var(--text-lo)}
+
+/* ── PAGE: CONTACT ────────────────────────────────────────── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-form{display:flex;flex-direction:column;gap:1.25rem}
+.form-group{display:flex;flex-direction:column;gap:0.4rem}
+.form-label{font-size:0.8rem;color:var(--text-lo);font-weight:500;letter-spacing:0.05em;text-transform:uppercase}
+.form-input,.form-textarea{
+  background:var(--bg-surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:0.8rem 1rem;
+  color:var(--text-hi);font-family:var(--font-body);font-size:0.9rem;
+  transition:border-color .2s;outline:none;
+}
+.form-input:focus,.form-textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,229,255,0.08)}
+.form-textarea{resize:vertical;min-height:130px;line-height:1.6}
+.contact-info{display:flex;flex-direction:column;gap:1.25rem}
+.contact-item{
+  display:flex;align-items:center;gap:1rem;
+  padding:1rem 1.25rem;background:var(--bg-card);
+  border:1px solid var(--border);border-radius:var(--radius);
+  text-decoration:none;transition:all .25s;
+}
+.contact-item:hover{border-color:var(--border-hi);transform:translateX(4px)}
+.contact-item-icon{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:var(--cyan-dim);font-size:1.1rem;flex-shrink:0;
+}
+.contact-item-label{font-size:0.75rem;color:var(--text-lo)}
+.contact-item-val{font-size:0.9rem;color:var(--text-hi);font-weight:500}
+.form-success{
+  display:none;text-align:center;padding:2rem;
+  background:rgba(0,245,160,0.06);border:1px solid rgba(0,245,160,0.3);
+  border-radius:var(--radius-lg);
+}
+.form-success p{color:var(--green);font-weight:600}
+
+/* ── FOOTER ───────────────────────────────────────────────── */
+#site-footer{
+  border-top:1px solid var(--border);
+  padding:2.5rem 2rem;text-align:center;
+  background:rgba(5,10,20,0.9);
+}
+#site-footer p{font-size:0.8rem;color:var(--text-lo)}
+#site-footer a{color:var(--cyan);text-decoration:none}
+
+/* ── RESPONSIVE ───────────────────────────────────────────── */
+@media(max-width:900px){
+  .hero-inner{grid-template-columns:1fr;gap:3rem;text-align:center}
+  .hero-photo-wrap{order:-1}
+  .hero-photo-ring{width:240px;height:240px}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  .hero-btns{justify-content:center}
+  .hero-sub{margin:0 auto 2rem}
+  .cta-tiles{grid-template-columns:1fr;max-width:440px}
+  .who-grid{grid-template-columns:1fr}
+  .edu-grid{grid-template-columns:1fr}
+  .lang-grid{grid-template-columns:repeat(2,1fr)}
+  .awards-grid{grid-template-columns:1fr}
+  .portfolio-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr;gap:2.5rem}
+  .testimonial{padding:2rem 1.5rem}
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+}
+@media(max-width:500px){
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .lang-grid{grid-template-columns:1fr 1fr}
+  .hero-h1{font-size:2.5rem}
+}
+</style>
+</head>
+<body>
+
+<!-- Atmosphere -->
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- ── NAVBAR ─────────────────────────────────────────────── -->
+<nav id="navbar">
+  <a class="nav-brand" href="#" onclick="showPage('home')">
+    <span class="nav-brand-name">Kimberly Wong Cho-Yee</span>
+    <span class="nav-brand-sub">ACIM · Product Marketing</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#" onclick="showPage('about')" data-page="about">About Me</a></li>
+    <li><a href="#" onclick="showPage('awards')" data-page="awards">Awards</a></li>
+    <li><a href="#" onclick="showPage('portfolio')" data-page="portfolio">Portfolio</a></li>
+    <li><a href="#" onclick="showPage('contact')" data-page="contact" class="nav-cta">Contact</a></li>
+  </ul>
+  <button class="burger" id="burger" aria-label="Menu" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#" onclick="showPage('about');closeMenu()">About Me</a>
+  <a href="#" onclick="showPage('awards');closeMenu()">Awards</a>
+  <a href="#" onclick="showPage('portfolio');closeMenu()">Portfolio</a>
+  <a href="#" onclick="showPage('contact');closeMenu()">Contact</a>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE: HOME
+══════════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner wrap">
+      <div class="hero-left fade-up">
+        <div class="hero-eyebrow">Open to new opportunities</div>
+        <h1 class="hero-h1">Hello!<br>I'm <span class="accent">Kimberly.</span></h1>
+        <p class="hero-sub">Quadrilingual Regional Product Marketing Manager — bridging product value with customer growth across Southeast Asia's most dynamic markets.</p>
+        <div class="hero-btns">
+          <a class="btn btn-primary" href="#" onclick="showPage('about')">View my profile</a>
+          <a class="btn btn-outline" href="#" onclick="showPage('contact')">Let's connect</a>
+        </div>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-val">24%</div>
+            <div class="hero-stat-label">SQL target exceeded</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">20%</div>
+            <div class="hero-stat-label">GMV growth driven</div>
+          </div>
+          <div>
+            <div class="hero-stat-val">6</div>
+            <div class="hero-stat-label">Markets managed</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-photo-wrap fade-up" style="animation-delay:.15s">
+        <div class="hero-photo-ring">
+          <div class="hero-photo-inner">
+            <img src="https://static.wixstatic.com/media/cc2f6d_f49119e2322645da9b452d3c51a0caea~mv2.jpg/v1/fill/w_770,h_770,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/cc2f6d_f49119e2322645da9b452d3c51a0caea~mv2.jpg" alt="Kimberly Wong Cho-Yee">
+          </div>
+        </div>
+        <div class="hero-badge">
+          <div class="hero-badge-val">4× Lang</div>
+          <div class="hero-badge-txt">EN · ZH · Canto · BM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Tiles (matching Wix flow: Intro → Awards → Portfolio) -->
+  <div class="cta-tiles fade-up" style="animation-delay:.3s">
+    <a class="cta-tile tile-a" href="#" onclick="showPage('about')">
+      <div class="cta-tile-icon">⚡</div>
+      <div class="cta-tile-label">Intro</div>
+      <div class="cta-tile-desc">My story, experience & what drives me</div>
+    </a>
+    <a class="cta-tile tile-b" href="#" onclick="showPage('awards')">
+      <div class="cta-tile-icon">🏆</div>
+      <div class="cta-tile-label">Awards</div>
+      <div class="cta-tile-desc">Industry recognition & achievements</div>
+    </a>
+    <a class="cta-tile tile-c" href="#" onclick="showPage('portfolio')">
+      <div class="cta-tile-icon">🚀</div>
+      <div class="cta-tile-label">Portfolio</div>
+      <div class="cta-tile-desc">GTM campaigns & case studies</div>
+    </a>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE: ABOUT ME
+══════════════════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <!-- 1. Intro Video -->
+  <section class="section">
+    <div class="wrap">
+      <div class="section-label">Intro Video</div>
+      <div class="video-wrap fade-up">
+        <iframe
+          src="https://www.youtube.com/embed/videoseries?list=PLl9XQ6n9YaBBkA9DJnW3i7RfuVHX8CIxT"
+          title="Intro Video of Kimberly Wong"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen>
+        </iframe>
+      </div>
+      <!-- Fallback link in case embed is region-restricted -->
+      <p class="video-disclaimer">
+        ⚠️ If the video doesn't load, <a href="https://kimberlywcy67.wixsite.com/my-site/about-me" target="_blank" style="color:var(--cyan)">view the original on my Wix site</a>.<br>
+        Disclaimer: This video is created with the support of AI-assisted tools, including NotebookLM, which were used to help generate visuals, summaries, and refine structure. All final content, direction, and personal insights reflect my own work.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. Who am I? -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-label">Who am I?</div>
+      <h2 class="section-title">Regional PMM with a growth mindset.</h2>
+
+      <div class="who-grid fade-up">
+        <div class="who-body">
+          <p>I'm a <strong>quadrilingual Regional Product Marketing Manager</strong> with experience in leading <strong>regional go-to-market and growth initiatives</strong> for scaled SaaS and digital products across <strong>multiple markets</strong>.</p>
+          <p>I operate at the intersection of product strategy and commercial outcomes — translating customer insights into clear value propositions, launch strategies, and adoption frameworks that scale across markets. I partner closely with Product, Sales, Engineering, Strategy, and Ops teams to ensure products are not only built well, but understood, adopted, and monetised.</p>
+          <p>Recent achievements include leading GTM, CVP, and communications launches for <strong>Grab For Business (GFB)</strong> initiatives such as <a href="https://www.thestar.com.my/starpicks/2025/11/18/grabrewards-is-now-grabcoins-more-ways-to-earn-and-save" target="_blank">GrabRewards Points (now GrabCoins)</a> and Group Order – Split Bill/Split Pay, driving up to <strong>20% growth in GMV</strong>, <strong>13.6% more Monthly Transacting Clients</strong>, and <strong>doubling Group Order active users</strong>, while contributing to a <strong>29% rise in monthly Group Order GMV</strong>.</p>
+          <p>I also orchestrated a multi-channel marketing launch for GFB Advance Booking across 6 markets, scaling AB regional GMV by <strong>+8.02% MoM</strong> and driving a <strong>+0.3pp increase in GMV penetration</strong>. I identified user friction at checkout, conceptualised and pitched a contextual in-app tooltip solution, and partnered with tech teams from kick-off to full rollout.</p>
+          <p>Previously at ADA, I exceeded regional SQL targets by <strong>24%</strong>, reduced cost per lead by up to <strong>87.75%</strong>, and contributed to a <a href="https://www.campaignasia.com/article/agency-of-the-year-2024-sea-winners-singapore-and-malaysia/499803" target="_blank">Bronze at Campaign Asia's SEA E-Commerce Agency of the Year 2024</a>.</p>
+          <div class="open-to">
+            <p>🎯 I'm seeking <strong>Regional Marketing or Product Marketing roles</strong> that combine GTM ownership with people management growth. Open to multi-market or global roles, including visa/relocation support.</p>
+          </div>
+          <p style="color:var(--text-hi);font-weight:600">Let's connect if you're looking for a marketer who bridges product value with customer growth.</p>
+        </div>
+        <div>
+          <div class="who-photo">
+            <img src="https://static.wixstatic.com/media/cc2f6d_2b85156d4e924fb7a422c7295dec496e~mv2.jpg/v1/fill/w_570,h_570,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/cc2f6d_2b85156d4e924fb7a422c7295dec496e~mv2.jpg" alt="Kimberly Wong" style="width:100%">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Testimonial -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="testimonial fade-up">
+        <blockquote>
+          "Throughout her tenure, Kimberly has consistently demonstrated a strong understanding of the key components of our marketing strategy and has applied this knowledge to effectively highlight the value of our offerings. Her ability to organize and deliver detailed marketing materials, whitepapers, and campaigns has been instrumental in enhancing the visibility of our Location Insights capabilities. Moreover, Kimberly's support in promoting our Marketing Analytics capabilities has significantly strengthened our messaging, helping to position the division as a thought leader in this area. She has been proactive, detail-oriented, and an invaluable resource for both internal teams and external stakeholders."
+        </blockquote>
+        <cite>
+          <strong>Chin Chin Wong, PhD</strong>
+          <span>Head of Data Analytics & Business Insights, ADA</span>
+        </cite>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Professional Experience -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-label">Career timeline</div>
+      <h2 class="section-title">Professional Experience</h2>
+      <div class="timeline fade-up">
+
+        <!-- Grab -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card exp-item">
+            <div class="exp-header">
+              <div>
+                <span class="tag tag-cyan" style="margin-bottom:0.5rem;display:inline-block">Grab</span>
+                <div class="exp-company">Senior Product Marketing Manager</div>
+                <div class="exp-role">Grab For Business (GFB) · Southeast Asia</div>
+              </div>
+              <div class="exp-period">May 2025 – Dec 2025</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Co-led regional GTM, CVP, and communications launches for GrabRewards Points (now GrabCoins) and Group Order – Split Bill/Split Pay, driving up to 20% GMV growth and 13.6% more Monthly Transacting Clients.</li>
+              <li>Doubled Group Order active users and contributed to a 29% rise in monthly Group Order GMV across Southeast Asia.</li>
+              <li>Orchestrated a multi-channel AB awareness strategy (in-app ads, EDMs, push notifications, PCI triggers) contributing to +8.02% MoM regional GMV and +0.3pp GMV penetration.</li>
+            </ul>
+            <button class="exp-toggle" onclick="toggleExp(this)">Show more ↓</button>
+            <div class="exp-extra">
+              <ul class="exp-bullets" style="margin-top:0.75rem">
+                <li>Identified checkout friction and drove a contextual in-app tooltip solution from concept through full technical rollout, improving payment-method selection accuracy.</li>
+                <li>Built scalable onboarding and GTM enablement templates to reduce dependency on PMM bandwidth and support.</li>
+                <li>Improved in-app onboarding and transacting experience for employees and portal admins of GFB clients by tapping into market insights and user feedback.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADA -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card exp-item">
+            <div class="exp-header">
+              <div>
+                <span class="tag tag-gold" style="margin-bottom:0.5rem;display:inline-block">ADA (Axiata Digital & Analytics)</span>
+                <div class="exp-company">Product Marketing Senior Executive</div>
+                <div class="exp-role">Data & Ecommerce · SEA & South Korea</div>
+              </div>
+              <div class="exp-period">Jun 2022 – Dec 2024</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Exceeded yearly SQL targets from 2022–2023; reduced cost per SQL by up to 43.23% for events in 2023, and cost per MQL by 87.75% for selected paid digital campaigns.</li>
+              <li>Secured Bronze at Campaign Asia's Southeast Asia E-Commerce Agency of the Year 2024 — the first industry award entry I personally drafted.</li>
+            </ul>
+            <button class="exp-toggle" onclick="toggleExp(this)">Show more ↓</button>
+            <div class="exp-extra">
+              <ul class="exp-bullets" style="margin-top:0.75rem">
+                <li>Led planning, execution, and optimisation of marketing campaigns to drive product visibility and growth for Data and Ecommerce divisions.</li>
+                <li>Managed events, content creation (whitepapers, media articles, blogs), and all aspects of product launch and industry engagements.</li>
+                <li>Provided guidance and support to interns, developing their skills and contributions to marketing initiatives.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Astro -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card exp-item">
+            <div class="exp-header">
+              <div>
+                <span class="tag tag-mag" style="margin-bottom:0.5rem;display:inline-block">Astro</span>
+                <div class="exp-company">Digital Business Associate</div>
+                <div class="exp-role">Digital Product Management · Malaysia</div>
+              </div>
+              <div class="exp-period">Nov 2020 – Jan 2022</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Launched Astro Playbook — a USD 190K learning app for frontline teams — as part of The All-New Astro Experience initiative.</li>
+              <li>Introduced the first digital cancellation request flow for B2C customers, significantly reducing call-centre reliance.</li>
+            </ul>
+            <button class="exp-toggle" onclick="toggleExp(this)">Show more ↓</button>
+            <div class="exp-extra">
+              <ul class="exp-bullets" style="margin-top:0.75rem">
+                <li>Revamped AstroBIZ webpages to foster better business engagement and co-led UI/UX redesign across MyAstro app, WhatsApp, and CH200.</li>
+                <li>Designed and optimised end-to-end digital customer journeys using Google Analytics, Qualtrics, and Hotjar.</li>
+                <li>Developed and executed GTM strategies, in-app marketing plans, and retention strategies to drive B2C acquisition and growth.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alliance Senior -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card exp-item">
+            <div class="exp-header">
+              <div>
+                <span class="tag tag-green" style="margin-bottom:0.5rem;display:inline-block">Alliance Bank Malaysia</span>
+                <div class="exp-company">Senior Executive</div>
+                <div class="exp-role">Marketing – Customer Experience</div>
+              </div>
+              <div class="exp-period">Dec 2018 – Oct 2020</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Improved NPS performance by 3–7% in SME branch touchpoints; awarded the 'ABOVE & BEYOND' certificate for exceeding assigned responsibilities.</li>
+              <li>Managed eDM campaigns, CX educational email series, customer satisfaction data analysis, and process improvements.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Alliance MT -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="card exp-item">
+            <div class="exp-header">
+              <div>
+                <span class="tag tag-green" style="margin-bottom:0.5rem;display:inline-block">Alliance Bank Malaysia</span>
+                <div class="exp-company">Management Trainee</div>
+                <div class="exp-role">Batch 7 · Customer Experience Office</div>
+              </div>
+              <div class="exp-period">May 2018 – May 2019</div>
+            </div>
+            <ul class="exp-bullets">
+              <li>Achieved highest score in group project pitch in Batch 7 cohort; managed the Marketing/A&P plan and drove a 5% NPS improvement.</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Education -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-label">Qualifications</div>
+      <h2 class="section-title">Education</h2>
+      <div class="edu-grid fade-up">
+        <div class="card">
+          <div class="edu-card-year">2017 – 2018</div>
+          <div class="edu-card-degree">Level 6 Diploma in Professional Marketing (Driving Innovation)</div>
+          <div class="edu-card-inst">The Chartered Institute of Marketing</div>
+          <div class="edu-card-note">✓ Passed all modules in one attempt</div>
+        </div>
+        <div class="card">
+          <div class="edu-card-year">2014 – 2017</div>
+          <div class="edu-card-degree">Bachelor of Business (Honours) in Marketing</div>
+          <div class="edu-card-inst">Tunku Abdul Rahman University College</div>
+          <div class="edu-card-note">✓ Distinction — 3.85/4.00 CGPA &nbsp;·&nbsp; Book Prize Award winner</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Skills -->
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-label">Capabilities</div>
+      <h2 class="section-title">Skills & Expertise</h2>
+      <div class="skills-cloud fade-up">
+        <span class="skill-pill">Product Marketing</span>
+        <span class="skill-pill">Integrated Marketing Communications</span>
+        <span class="skill-pill">Go-to-Market Strategy</span>
+        <span class="skill-pill">Customer Experience</span>
+        <span class="skill-pill">Digital Business</span>
+        <span class="skill-pill">Presentation & Storytelling</span>
+        <span class="skill-pill">Problem-Solving</span>
+        <span class="skill-pill">Stakeholder Management</span>
+        <span class="skill-pill">Campaign Management</span>
+        <span class="skill-pill">Market Research</span>
+        <span class="skill-pill">Growth Marketing</span>
+        <span class="skill-pill">Cross-functional Collaboration</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Languages -->
+  <section class="section" style="padding-top:0;padding-bottom:6rem">
+    <div class="wrap">
+      <div class="section-label">Communication</div>
+      <h2 class="section-title">Languages</h2>
+      <div class="lang-grid fade-up">
+        <div class="card lang-card">
+          <div class="lang-name">English</div>
+          <div class="lang-dots">
+            <div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+            <div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+          </div>
+          <div class="lang-level-chips">
+            <span class="lang-chip">Speaking</span>
+            <span class="lang-chip">Reading</span>
+            <span class="lang-chip">Writing</span>
+          </div>
+        </div>
+        <div class="card lang-card">
+          <div class="lang-name">Mandarin</div>
+          <div class="lang-dots">
+            <div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+            <div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+          </div>
+          <div class="lang-level-chips">
+            <span class="lang-chip">Speaking</span>
+            <span class="lang-chip">Reading</span>
+            <span class="lang-chip">Writing</span>
+          </div>
+        </div>
+        <div class="card lang-card">
+          <div class="lang-name">Cantonese</div>
+          <div class="lang-dots">
+            <div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+            <div class="lang-dot filled"></div><div class="lang-dot"></div>
+          </div>
+          <div class="lang-level-chips">
+            <span class="lang-chip">Speaking</span>
+          </div>
+        </div>
+        <div class="card lang-card">
+          <div class="lang-name">Malay</div>
+          <div class="lang-dots">
+            <div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+            <div class="lang-dot filled"></div><div class="lang-dot filled"></div>
+          </div>
+          <div class="lang-level-chips">
+            <span class="lang-chip">Speaking</span>
+            <span class="lang-chip">Reading</span>
+            <span class="lang-chip">Writing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE: AWARDS
+══════════════════════════════════════════════════════════════ -->
+<div id="page-awards" class="page">
+  <section class="section">
+    <div class="wrap">
+      <div class="section-label">Recognition</div>
+      <h2 class="section-title">Awards & Achievements</h2>
+      <p style="color:var(--text-mid);max-width:600px;margin-bottom:3rem;font-size:0.97rem">A record of industry recognition and personal milestones that reflect my commitment to delivering impactful work across every role.</p>
+
+      <div class="awards-grid fade-up">
+
+        <div class="card" style="border-color:rgba(255,209,102,0.3)">
+          <div class="award-card-icon">🥉</div>
+          <div class="award-card-year">December 2024</div>
+          <div class="award-card-title">Bronze · Campaign Asia SEA E-Commerce Agency of the Year</div>
+          <div class="award-card-org">Campaign Asia-Pacific</div>
+          <div class="award-card-desc">Secured a Bronze award for Campaign Asia's Southeast Asia E-Commerce Agency of the Year 2024 — a first for both the team and me personally as the lead drafter of the award entry. A testament to the hard work and collaborative spirit of the ADA team through 2024.</div>
+          <div style="margin-top:1rem"><a href="https://www.campaignasia.com/article/agency-of-the-year-2024-sea-winners-singapore-and-malaysia/499803" target="_blank" class="tag tag-gold" style="text-decoration:none">View recognition ↗</a></div>
+        </div>
+
+        <div class="card" style="border-color:rgba(0,229,255,0.3)">
+          <div class="award-card-icon">⭐</div>
+          <div class="award-card-year">2020</div>
+          <div class="award-card-title">Above & Beyond Certificate</div>
+          <div class="award-card-org">Alliance Bank Malaysia Berhad</div>
+          <div class="award-card-desc">Awarded the 'Above & Beyond' certificate for consistently delivering responsibilities that exceeded the scope of my assigned role in the Customer Experience sub-department — recognised across the organisation for outstanding initiative and impact.</div>
+        </div>
+
+        <div class="card" style="border-color:rgba(0,245,160,0.3)">
+          <div class="award-card-icon">🎓</div>
+          <div class="award-card-year">2017</div>
+          <div class="award-card-title">Book Prize Award · Marketing</div>
+          <div class="award-card-org">Tunku Abdul Rahman University College</div>
+          <div class="award-card-desc">Awarded the Book Prize for achieving a Distinction-level result (3.85/4.00 CGPA) in the Bachelor of Business (Honours) in Marketing — one of the highest-performing graduates in the cohort.</div>
+        </div>
+
+        <div class="card" style="border-color:rgba(255,45,135,0.3)">
+          <div class="award-card-icon">📊</div>
+          <div class="award-card-year">2022 – 2023</div>
+          <div class="award-card-title">24% SQL Target Exceeded</div>
+          <div class="award-card-org">ADA (Axiata Digital & Analytics)</div>
+          <div class="award-card-desc">Exceeded regional Sales Qualified Lead (SQL) targets by 24%, reduced cost per SQL by up to 43.23% for events, and slashed cost per MQL by 87.75% in selected paid digital campaigns — delivering measurable commercial impact as a two-year milestone achievement.</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE: PORTFOLIO
+══════════════════════════════════════════════════════════════ -->
+<div id="page-portfolio" class="page">
+  <section class="section">
+    <div class="wrap">
+      <div class="section-label">Case Studies</div>
+      <h2 class="section-title">Portfolio</h2>
+      <p style="color:var(--text-mid);max-width:620px;margin-bottom:3rem;font-size:0.97rem">Selected GTM campaigns, product launches, and marketing initiatives showcasing strategy, execution, and measurable outcomes.</p>
+
+      <div class="portfolio-grid fade-up">
+
+        <div class="card project-card">
+          <div class="project-tag-row">
+            <span class="tag tag-cyan">GTM Launch</span>
+            <span class="tag tag-green">Multi-market</span>
+          </div>
+          <div class="project-title">GrabRewards Points → GrabCoins Rebrand & Launch</div>
+          <div class="project-desc">Led regional GTM, customer value proposition (CVP), and communications for the rebrand of GrabRewards Points to GrabCoins across Southeast Asia. Developed positioning, messaging frameworks, and multi-channel launch assets for Grab For Business clients.</div>
+          <div class="project-metrics">
+            <div>
+              <div class="project-metric-val">20%</div>
+              <div class="project-metric-label">GMV growth</div>
+            </div>
+            <div>
+              <div class="project-metric-val">13.6%</div>
+              <div class="project-metric-label">More monthly transacting clients</div>
+            </div>
+            <div>
+              <div class="project-metric-val">2×</div>
+              <div class="project-metric-label">Group Order active users</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <div class="project-tag-row">
+            <span class="tag tag-gold">Awareness</span>
+            <span class="tag tag-cyan">6 Markets</span>
+          </div>
+          <div class="project-title">GFB Advance Booking Multi-Channel Campaign</div>
+          <div class="project-desc">Orchestrated a multi-channel awareness strategy for GFB Advance Booking (AB) across 6 Southeast Asian markets. Utilised in-app ads, EDMs, push notifications, and Push Chain Inbox triggers to scale adoption and GMV penetration.</div>
+          <div class="project-metrics">
+            <div>
+              <div class="project-metric-val">+8.02%</div>
+              <div class="project-metric-label">MoM regional GMV</div>
+            </div>
+            <div>
+              <div class="project-metric-val">+0.3pp</div>
+              <div class="project-metric-label">GMV penetration increase</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <div class="project-tag-row">
+            <span class="tag tag-mag">UX / Product</span>
+            <span class="tag tag-cyan">Full Rollout</span>
+          </div>
+          <div class="project-title">In-App Tooltip Solution for Checkout Friction</div>
+          <div class="project-desc">Identified user friction at checkout where clients selected incorrect payment methods. Conceptualised, pitched, and drove a contextual in-app tooltip solution — partnering with tech teams from the technical kick-off through to full production rollout.</div>
+          <div class="project-metrics">
+            <div>
+              <div class="project-metric-val">0→1</div>
+              <div class="project-metric-label">Concept to production</div>
+            </div>
+            <div>
+              <div class="project-metric-val">↑</div>
+              <div class="project-metric-label">Payment accuracy improved</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <div class="project-tag-row">
+            <span class="tag tag-gold">Performance</span>
+            <span class="tag tag-green">Lead Gen</span>
+          </div>
+          <div class="project-title">ADA Regional Demand Generation Campaigns</div>
+          <div class="project-desc">Led performance marketing campaigns for ADA's Data and Ecommerce divisions across Southeast Asia and South Korea. Optimised paid digital, event marketing, and content initiatives to exceed SQL targets and dramatically reduce acquisition costs.</div>
+          <div class="project-metrics">
+            <div>
+              <div class="project-metric-val">24%</div>
+              <div class="project-metric-label">SQL target exceeded</div>
+            </div>
+            <div>
+              <div class="project-metric-val">87.75%</div>
+              <div class="project-metric-label">Cost-per-MQL reduction</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <div class="project-tag-row">
+            <span class="tag tag-mag">Product Launch</span>
+            <span class="tag tag-cyan">Digital</span>
+          </div>
+          <div class="project-title">Astro Playbook App Launch</div>
+          <div class="project-desc">Contributed to the launch of Astro Playbook, a USD 190K investment learning app for frontline teams as part of The All-New Astro Experience corporate transformation initiative. Supported the end-to-end GTM and digital product rollout strategy.</div>
+          <div class="project-metrics">
+            <div>
+              <div class="project-metric-val">$190K</div>
+              <div class="project-metric-label">Investment delivered</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card project-card">
+          <div class="project-tag-row">
+            <span class="tag tag-green">CX</span>
+            <span class="tag tag-gold">Award Entry</span>
+          </div>
+          <div class="project-title">Campaign Asia Bronze Award Entry (SEA E-Commerce)</div>
+          <div class="project-desc">Independently drafted ADA's first-ever Campaign Asia award submission for Southeast Asia E-Commerce Agency of the Year 2024 — collaborating cross-functionally to compile a compelling narrative of the team's 2024 impact that secured a Bronze recognition.</div>
+          <div class="project-metrics">
+            <div>
+              <div class="project-metric-val">🥉</div>
+              <div class="project-metric-label">Bronze — Campaign Asia 2024</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ══════════════════════════════════════════════════════════
+     PAGE: CONTACT
+══════════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <section class="section">
+    <div class="wrap">
+      <div class="section-label">Let's talk</div>
+      <h2 class="section-title">Get in touch</h2>
+      <p style="color:var(--text-mid);max-width:580px;margin-bottom:3rem;font-size:0.97rem">Open to Regional Marketing or Product Marketing roles with multi-market or global ownership — including opportunities with visa or relocation support. Let's connect.</p>
+
+      <div class="contact-grid">
+        <div>
+          <div class="contact-form" id="contact-form">
+            <div class="form-group">
+              <label class="form-label" for="cf-name">Your name</label>
+              <input class="form-input" id="cf-name" type="text" placeholder="e.g. Sarah Chen">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cf-email">Email address</label>
+              <input class="form-input" id="cf-email" type="email" placeholder="your@company.com">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cf-company">Company / Organisation</label>
+              <input class="form-input" id="cf-company" type="text" placeholder="e.g. Shopee, Lazada, Bytedance…">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="cf-msg">Message</label>
+              <textarea class="form-textarea" id="cf-msg" placeholder="I'd love to hear from you — whether it's a role, a collaboration, or just a conversation."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="submitForm()" style="width:100%;justify-content:center">Send message →</button>
+          </div>
+          <div class="form-success" id="form-success">
+            <p>✅ Thank you! Your message has been noted.<br><small style="color:var(--text-mid);font-weight:400">Kimberly will get back to you via email.</small></p>
+          </div>
+        </div>
+
+        <div class="contact-info">
+          <a class="contact-item" href="https://www.linkedin.com/in/kimberlywcy/" target="_blank">
+            <div class="contact-item-icon">in</div>
+            <div>
+              <div class="contact-item-label">LinkedIn</div>
+              <div class="contact-item-val">linkedin.com/in/kimberlywcy</div>
+            </div>
+          </a>
+          <a class="contact-item" href="mailto:kimberlywcy94@gmail.com">
+            <div class="contact-item-icon">@</div>
+            <div>
+              <div class="contact-item-label">Email</div>
+              <div class="contact-item-val">kimberlywcy94@gmail.com</div>
+            </div>
+          </a>
+          <a class="contact-item" href="https://kimberlywcy67.wixsite.com/my-site" target="_blank">
+            <div class="contact-item-icon">🌐</div>
+            <div>
+              <div class="contact-item-label">Original Wix Site</div>
+              <div class="contact-item-val">kimberlywcy67.wixsite.com</div>
+            </div>
+          </a>
+          <div class="card" style="margin-top:1rem">
+            <div class="section-label" style="margin-bottom:0.75rem">Based in</div>
+            <p style="color:var(--text-hi);font-weight:600;margin-bottom:0.25rem">Southeast Asia</p>
+            <p style="font-size:0.85rem;color:var(--text-mid)">Open to regional & global relocation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer id="site-footer">
+  <p>© 2026 Kimberly Wong Cho-Yee · Regional Product Marketing Manager · ACIM &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/kimberlywcy/" target="_blank">LinkedIn</a></p>
+</footer>
+
+<script>
+// ── PAGE ROUTING ───────────────────────────────────────────
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.toggle('active', a.dataset.page === id);
+  });
+  window.scrollTo({top:0, behavior:'smooth'});
+  setTimeout(()=> observeFadeUps(), 100);
+}
+
+// ── MOBILE MENU ────────────────────────────────────────────
+function toggleMenu() {
+  const m = document.getElementById('mobile-menu');
+  const b = document.getElementById('burger');
+  m.classList.toggle('open');
+  b.classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobile-menu').classList.remove('open');
+  document.getElementById('burger').classList.remove('open');
+}
+
+// ── SCROLLED NAV ───────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 30);
+});
+
+// ── FADE UP OBSERVER ───────────────────────────────────────
+function observeFadeUps() {
+  const els = document.querySelectorAll('.fade-up:not(.visible)');
+  if (!els.length) return;
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(()=> e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.08});
+  els.forEach(el => obs.observe(el));
+}
+observeFadeUps();
+
+// ── EXPERIENCE TOGGLE ──────────────────────────────────────
+function toggleExp(btn) {
+  const extra = btn.nextElementSibling;
+  const open = extra.classList.toggle('open');
+  btn.textContent = open ? 'Show less ↑' : 'Show more ↓';
+}
+
+// ── CONTACT FORM ───────────────────────────────────────────
+function submitForm() {
+  const name  = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const msg   = document.getElementById('cf-msg').value.trim();
+  if (!name || !email || !msg) {
+    alert('Please fill in your name, email, and message before sending.');
+    return;
+  }
+  // Mailto fallback (works without a backend)
+  const subject = encodeURIComponent('Portfolio enquiry from ' + name);
+  const body = encodeURIComponent('Name: ' + name + '\nEmail: ' + email + '\nCompany: ' + (document.getElementById('cf-company').value||'—') + '\n\nMessage:\n' + msg);
+  window.location.href = 'mailto:kimberlywcy94@gmail.com?subject=' + subject + '&body=' + body;
+  document.getElementById('contact-form').style.display = 'none';
+  document.getElementById('form-success').style.display = 'block';
+}
+</script>
+</body>
+</html>
